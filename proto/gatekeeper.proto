@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package gatekeeper.v1;
+
+option go_package = "github.com/likhithy99/gatekeeper/gen/gatekeeperpb";
+
+service GateService {
+  rpc Check(CheckRequest) returns (CheckResponse);
+}
+
+message CheckRequest {
+  string token    = 1;
+  string resource = 2;
+}
+
+message CheckResponse {
+  bool   allowed = 1;
+  string message = 2;
+}
